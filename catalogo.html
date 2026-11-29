@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Economarket 24/7, catálogo y sistema de ventas de demostración.">
+  <title>Catálogo | Economarket 24/7</title>
+  <link rel="stylesheet" href="aplicacion.css">
+  <link rel="stylesheet" href="estilos.css">
+  <script defer src="datos.js"></script>
+  <script defer src="sitio.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">Economarket 24/7</a>
+      <button type="button" class="borde menu-toggle" aria-expanded="false" aria-controls="principal">Menú</button>
+      <nav id="principal" aria-label="Navegación principal">
+        <a href="index.html">Sistema</a>
+        <a href="catalogo.html" aria-current="page">Catálogo</a>
+        <a href="contacto.html">Contacto</a>
+
+      </nav>
+    </div>
+  </header>
+  <main><section class="section"><h1>Catálogo de productos</h1><p class="intro">Busca por nombre, marca o código y consulta las existencias.</p><div class="filters"><label>Buscar producto<input id="buscar" type="search" placeholder="Ej. arroz"></label><label>Categoría<select id="categoria"><option value="">Todas las categorías</option></select></label></div><p id="resultados" class="muted" role="status"></p><div class="cards" id="catalogo"></div></section></main>
+  <footer class="site-footer"><strong>Economarket 24/7</strong><span>Proyecto académico de Desarrollo de Aplicaciones Web</span></footer>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Economarket 24/7</title>
+  <link rel="stylesheet" href="aplicacion.css">
+  <script defer src="datos.js"></script>
+  <script defer src="interfaz.js"></script>
+  <script defer src="vendor/pdf-lib/pdf-lib.min.js"></script>
+  <script defer src="documentos-pdf.js"></script>
+  <script defer src="productos.js"></script>
+  <script defer src="ventas.js"></script>
+  <script defer src="reportes.js"></script>
+  <script defer src="administracion.js"></script>
+  <script defer src="respaldos.js"></script>
+  <script defer src="sistema.js"></script>
+</head>
+<body>
+  <main id="acceso">
+    <article class="tarjeta login">
+      <header class="login-cabecera">
+        <span class="logo" data-icono="carrito"></span>
+        <h1>Economarket 24/7</h1>
+        <p>Sistema de Facturación y Control de Inventario</p>
+      </header>
+      <div class="login-contenido">
+        <form id="login-form" class="pila">
+          <label>Usuario<input name="usuario" placeholder="Ingrese su usuario" autocomplete="username" required></label>
+          <label>Contraseña<input name="clave" type="password" placeholder="Ingrese su contraseña" autocomplete="current-password" required></label>
+          <p class="error" id="login-error" role="alert" hidden></p>
+          <button>Iniciar Sesión</button>
+        </form>
+        <button class="borde ancho reset" id="reset"><span data-icono="reset"></span>Resetear Datos del Sistema</button>
+        <div class="credenciales">
+          <strong>Credenciales de prueba:</strong>
+          <button type="button" data-cuenta="admin" aria-label="Autocompletar credenciales de administrador">Admin: usuario: <code>admin</code> / contraseña: <code>admin123</code></button>
+          <button type="button" data-cuenta="cajero1" aria-label="Autocompletar credenciales de cajero">Cajero: usuario: <code>cajero1</code> / contraseña: <code>cajero123</code></button>
+        </div>
+      </div>
+    </article>
+  </main>
+  <div id="sistema" hidden>
+    <header class="barra">
+      <div class="fila"><button class="fantasma movil" id="menu" aria-label="Abrir menú" aria-controls="lateral" aria-expanded="false"><span data-icono="menu"></span></button>
+        <div><h1>Economarket 24/7</h1><p class="submarca">Sistema de Facturación e Inventario</p></div>
+      </div>
+      <div class="fila"><div class="identidad"><b id="persona"></b><small id="rol"></small></div>
+        <button id="salir" class="borde pequeno" aria-label="Cerrar Sesión"><span data-icono="salir"></span><span class="salir-texto">Cerrar Sesión</span></button>
+      </div>
+    </header>
+    <div class="cuerpo">
+      <button id="sombra" aria-label="Cerrar menú" hidden></button>
+      <aside id="lateral"><nav id="modulos" aria-label="Módulos del sistema"></nav><hr>
+        <div class="perfil"><small>Usuario Activo</small><b id="nombre-lateral"></b><small id="turno"></small></div>
+      </aside>
+      <main id="vista"></main>
+    </div>
+    <footer><a href="catalogo.html">Catálogo</a><a href="contacto.html">Contacto</a></footer>
+  </div>
+  <dialog id="producto-dialog" aria-labelledby="dialog-titulo"></dialog>
+  <dialog id="usuario-dialog" aria-labelledby="usuario-titulo"></dialog>
+  <div id="aviso" role="status" hidden></div>
+</body>
+</html>

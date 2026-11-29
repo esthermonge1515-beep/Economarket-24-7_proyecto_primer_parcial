@@ -1,0 +1,36 @@
+body { display: flex; flex-direction: column; min-height: 100vh; }
+main { flex: 1; }
+.site-header { position: sticky; top: 0; z-index: 2; background: white; border-bottom: 1px solid var(--borde); }
+.header-inner { padding: 12px 16px; display: flex; gap: 16px; justify-content: space-between; align-items: center; }
+.brand { color: var(--indigo); font-size: 20px; font-weight: 700; text-decoration: none; }
+#principal { display: flex; gap: 8px; }
+#principal a { padding: 6px 12px; border-radius: 8px; text-decoration: none; color: var(--tinta); font-size: .875rem; font-weight: 500; }
+#principal a:hover { background: var(--campo); }
+#principal a[aria-current] { color: white; background: var(--tinta); }
+.menu-toggle { display: none; }
+.section { max-width: 1200px; margin: auto; padding: 32px; }
+.section h1 { font-size: 30px; letter-spacing: -.025em; }
+.intro, .muted { color: var(--gris); }
+.filters, .stack, .cards { display: grid; gap: 16px; }
+.filters, .panel, .card { padding: 24px; background: white; border: 1px solid var(--borde); border-radius: 14px; }
+.filters { grid-template-columns: repeat(2,minmax(0,1fr)); margin: 24px 0 16px; }
+.cards { grid-template-columns: repeat(auto-fill,minmax(min(100%,240px),1fr)); margin-top: 16px; }
+.card { display: grid; gap: 8px; align-content: start; }
+.category { font-size: .875rem; color: var(--gris); }
+.price { font-size: 20px; }
+details { margin-top: 8px; border-top: 1px solid var(--borde); padding-top: 12px; font-size: .875rem; }
+summary { cursor: pointer; font-weight: 500; }
+.contact { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.contact .muted { margin-top: 16px; }
+textarea { border: 1px solid transparent; border-radius: 8px; padding: 8px 12px; background: var(--campo); font: inherit; resize: vertical; min-height: 100px; }
+.feedback:empty { display: none; }
+.site-footer { align-items: center; color: var(--gris); font-size: .875rem; }
+@media(max-width:650px) {
+  .section { padding: 24px 16px; }
+  .filters, .contact { grid-template-columns: 1fr; }
+  .menu-toggle { display: inline-flex; }
+  .header-inner { flex-wrap: wrap; }
+  #principal { display: none; width: 100%; }
+  #principal.abierto { display: flex; }
+  .site-footer { flex-direction: column; gap: 4px; }
+}

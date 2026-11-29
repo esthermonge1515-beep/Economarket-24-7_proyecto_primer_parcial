@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Economarket 24/7, catálogo y sistema de ventas de demostración.">
+  <title>Contacto | Economarket 24/7</title>
+  <link rel="stylesheet" href="aplicacion.css">
+  <link rel="stylesheet" href="estilos.css">
+  <script defer src="datos.js"></script>
+  <script defer src="sitio.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">Economarket 24/7</a>
+      <button type="button" class="borde menu-toggle" aria-expanded="false" aria-controls="principal">Menú</button>
+      <nav id="principal" aria-label="Navegación principal">
+        <a href="index.html">Sistema</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="contacto.html" aria-current="page">Contacto</a>
+
+      </nav>
+    </div>
+  </header>
+  <main><section class="section contact"><div><h1>Contacto</h1><p class="intro">¿Tienes una consulta sobre el catálogo o el sistema?</p><p class="muted">En esta demo, el mensaje se guarda en este navegador.</p></div><form class="panel stack" id="contacto"><label>Nombre<input name="nombre" autocomplete="name" required minlength="2" maxlength="80"></label><label>Correo electrónico<input name="correo" type="email" autocomplete="email" required maxlength="120"></label><label>Mensaje<textarea name="mensaje" rows="5" required minlength="10" maxlength="1000"></textarea></label><button>Registrar mensaje</button><p role="status" class="feedback" id="contacto-estado"></p></form></section></main>
+  <footer class="site-footer"><strong>Economarket 24/7</strong><span>Proyecto académico de Desarrollo de Aplicaciones Web</span></footer>
+</body>
+</html>
