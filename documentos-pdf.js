@@ -148,7 +148,7 @@ async function descargarFacturaPDF(factura) {
   pdf.seccion("Resumen de la factura");
   pdf.tablaPDF(["Concepto","Importe"],[.74,.26],[
     ["Subtotal antes de descuentos",dinero(factura.bruto)],["Descuentos","-"+dinero(factura.descuento)],
-    ["Subtotal con descuentos",dinero(factura.base)],["IVA (15 %)",dinero(factura.iva)],["Total",dinero(factura.total)]
+    ["Subtotal con descuentos",dinero(factura.base)],[factura.ivaPorcentaje == null ? "IVA" : `IVA (${factura.ivaPorcentaje} %)`,dinero(factura.iva)],["Total",dinero(factura.total)]
   ]);
   await pdf.descargar(factura.numero+".pdf");
 }

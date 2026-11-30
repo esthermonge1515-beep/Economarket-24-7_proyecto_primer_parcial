@@ -39,7 +39,7 @@ function renderVentas() {
     const suma = sumarVenta([...carrito.values()]);
     porId("totales").innerHTML = `<p class="reparto"><span class="secundario">Subtotal:</span><b>${dinero(suma.base)}</b></p>
       <p class="reparto"><span class="secundario">Descuentos:</span><b class="verde">-${dinero(suma.descuento)}</b></p>
-      <p class="reparto"><span class="secundario">IVA (15%):</span><b>${dinero(suma.iva)}</b></p>
+      <p class="reparto"><span class="secundario">IVA (${IVA_PORCENTAJE}%):</span><b>${dinero(suma.iva)}</b></p>
       <hr><p class="reparto"><span>Total:</span><strong>${dinero(suma.total)}</strong></p>`;
     facturar.disabled = carrito.size === 0;
   }
@@ -122,12 +122,14 @@ function renderVentas() {
   mostrarCarrito();
 }
 
+const IVA_PORCENTAJE = 16;
+
 function calcularLinea(producto, cantidad) {
   const bruto = producto.precio * cantidad;
   const tasaDescuento = Math.round(producto.descuento * 100);
   const descuento = Math.round(bruto * tasaDescuento / 10000);
   const base = bruto - descuento;
-  const iva = Math.round(base * 15 / 100);
+  const iva = Math.round(base * IVA_PORCENTAJE / 100);
   return { codigo:producto.codigo, nombre:producto.nombre, precio:producto.precio, cantidad, bruto, descuento, base, iva, total:base+iva };
 }
 
@@ -135,5 +137,5 @@ function sumarVenta(items) {
   const lineas = items.map(({producto,cantidad}) => calcularLinea(producto,cantidad));
   const suma = { bruto:0, descuento:0, base:0, iva:0, total:0 };
   for (const linea of lineas) for (const campo of Object.keys(suma)) suma[campo] += linea[campo];
-  return { ...suma, lineas };
+  return { ...suma, lineas, ivaPorcentaje: IVA_PORCENTAJE };
 }
